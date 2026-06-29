@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholar Quotes · ResearchIC — 研究方法书中的金句</title>
+<meta name="description" content="Scholar Quotes 是 ResearchIC 旗下的学术金句集，收录研究方法著作中值得反复咀嚼的句子。人人可读，注册用户可投稿。">
+<meta name="keywords" content="Scholar Quotes,学术金句,研究方法,质性研究,引文,ResearchIC,学术名言">
+<meta name="author" content="ResearchIC">
+
+<!-- Open Graph (updated client-side on detail pages) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quotes.researchic.com">
+<meta property="og:title" content="Scholar Quotes · ResearchIC">
+<meta property="og:description" content="研究方法书中的金句，人人可读，注册用户可投稿。">
+<meta property="og:image" content="https://researchic.com/images/og-image.jpg">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Scholar Quotes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scholar Quotes · ResearchIC">
+<meta name="twitter:description" content="研究方法书中的金句，人人可读，注册用户可投稿。">
+<meta name="twitter:image" content="https://researchic.com/images/og-image.jpg">
+
+<link rel="canonical" href="https://quotes.researchic.com">
+<link rel="icon" href="https://courses.researchic.com/logo.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json" id="ld-json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Scholar Quotes","url":"https://quotes.researchic.com"}
+</script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --text-muted:#8AA3BA; --accent:#4E97D1; --ink:#10243A; --paper:#E9F1F7;
+  --amber:#4E97D1; --amber-dim:#2D6E9E; --amber-glow:rgba(78,151,209,0.08);
+  --border:rgba(233,241,247,0.09); --muted:rgba(233,241,247,0.4); --faint:rgba(233,241,247,0.18);
+  --card:#0C1C2E; --field:#0e0e14; --field-border:#2A4763;
+}
+html { scroll-behavior:smooth; }
+body { background:var(--ink); color:var(--paper); font-family:'DM Sans',sans-serif; font-weight:300; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+em { font-style:italic; }
+
+/* NAV */
+.ri-nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between;
+  padding:0 3rem; height:64px; border-bottom:1px solid rgba(255,255,255,0.07); background:rgba(16,36,58,0.92); backdrop-filter:blur(10px); }
+.ri-nav-logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.ri-nav-links { list-style:none; display:flex; gap:2rem; }
+.ri-nav-links a { text-decoration:none; color:var(--text-muted); font-size:.85rem; letter-spacing:.03em; transition:color .2s; }
+.ri-nav-links a:hover, .ri-nav-links a.ri-active { color:var(--paper); }
+.ri-auth-widget { display:flex; align-items:center; gap:12px; }
+.ri-auth-btn { text-decoration:none; color:var(--accent); border:1px solid var(--accent); padding:7px 18px; border-radius:8px; font-size:.82rem; transition:.2s; }
+.ri-auth-btn:hover { background:var(--accent); color:#fff; }
+.ri-auth-user { color:var(--paper); font-size:.82rem; }
+.ri-auth-logout { background:none; border:none; color:var(--text-muted); font-size:.78rem; cursor:pointer; }
+.ri-auth-logout:hover { color:var(--accent); }
+.ri-nav-hamburger { display:none; background:none; border:none; flex-direction:column; gap:5px; cursor:pointer; }
+.ri-nav-hamburger span { width:22px; height:2px; background:var(--paper); display:block; }
+.ri-mobile-menu { display:none; position:fixed; inset:0; z-index:200; background:var(--ink); flex-direction:column; align-items:center; justify-content:center; gap:1.5rem; }
+.ri-mobile-menu.open { display:flex; }
+.ri-mobile-menu a { color:var(--paper); text-decoration:none; font-size:1.1rem; }
+.ri-mobile-close { position:absolute; top:20px; right:24px; background:none; border:none; color:var(--paper); font-size:2rem; cursor:pointer; }
+
+/* LAYOUT */
+.wrap { max-width:920px; margin:0 auto; padding:0 1.5rem; }
+main { padding-top:96px; min-height:70vh; padding-bottom:4rem; }
+.page-head { text-align:center; margin:1rem 0 2rem; }
+.page-head h1 { font-family:'Lora',serif; font-weight:500; font-size:clamp(1.6rem,3.4vw,2.4rem); color:var(--paper); }
+.page-head p { color:var(--text-muted); margin-top:.5rem; font-size:.92rem; }
+.crumbs { font-size:.8rem; color:var(--text-muted); margin-bottom:1rem; }
+.crumbs a { color:var(--accent); text-decoration:none; }
+
+/* TOOLBAR */
+.toolbar { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:center; margin-bottom:1.6rem; }
+.chip { background:transparent; border:1px solid var(--field-border); color:var(--text-muted); padding:6px 14px; border-radius:20px; font-size:.8rem; cursor:pointer; transition:.18s; font-family:inherit; }
+.chip:hover { border-color:var(--accent); color:var(--paper); }
+.chip.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+.search-box { display:flex; gap:.5rem; width:100%; max-width:520px; margin:0 auto 1.4rem; }
+.search-box input { flex:1; padding:11px 16px; border-radius:10px; border:1px solid var(--field-border); background:var(--field); color:var(--paper); font-size:.9rem; outline:none; }
+.search-box input:focus { border-color:var(--accent); }
+.btn { background:var(--accent); color:#fff; border:none; padding:11px 20px; border-radius:10px; font-size:.88rem; font-weight:600; cursor:pointer; font-family:inherit; transition:opacity .15s; }
+.btn:hover { opacity:.9; } .btn:disabled { opacity:.5; cursor:not-allowed; }
+.btn-ghost { background:transparent; color:var(--accent); border:1px solid var(--accent); }
+.btn-ghost:hover { background:var(--accent); color:#fff; }
+
+/* QUOTE CARD */
+.qcard { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.8rem 1.8rem 1.2rem; margin-bottom:1.4rem; transition:border-color .2s; }
+.qcard:hover { border-color:rgba(78,151,209,.35); }
+.qbody { font-family:'Lora',serif; font-size:1.18rem; line-height:1.9; color:var(--paper); white-space:pre-wrap; word-break:break-word; cursor:pointer; }
+.qbody:before { content:'\201C'; color:var(--accent); font-size:1.4em; margin-right:.05em; }
+.qbody:after  { content:'\201D'; color:var(--accent); font-size:1.4em; margin-left:.05em; }
+.qmeta { margin-top:1.1rem; font-size:.86rem; color:var(--text-muted); line-height:1.8; }
+.qmeta .lbl { color:var(--faint); display:inline-block; min-width:3.2em; }
+.qmeta a { color:var(--accent); text-decoration:none; }
+.qmeta a:hover { text-decoration:underline; }
+.qcitation { font-style:italic; color:var(--text-muted); }
+.qtags { margin-top:.8rem; display:flex; flex-wrap:wrap; gap:.4rem; }
+.qtag { font-size:.72rem; color:var(--accent); background:rgba(78,151,209,.1); border:1px solid rgba(78,151,209,.2); border-radius:6px; padding:3px 9px; text-decoration:none; }
+.qtag:hover { background:rgba(78,151,209,.2); }
+.qactions { margin-top:1rem; padding-top:.9rem; border-top:1px solid var(--border); display:flex; gap:.4rem; flex-wrap:wrap; }
+.qact { background:none; border:none; color:var(--text-muted); font-size:.8rem; cursor:pointer; padding:5px 10px; border-radius:7px; display:inline-flex; align-items:center; gap:.35rem; font-family:inherit; transition:.15s; }
+.qact:hover { background:rgba(255,255,255,.05); color:var(--paper); }
+.qact.liked { color:#e0607a; }
+.qcover { float:right; width:84px; height:118px; object-fit:cover; border-radius:6px; margin:0 0 .6rem 1rem; border:1px solid var(--border); }
+
+/* FORM */
+.form-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; }
+.field { margin-bottom:1.4rem; }
+.field label { display:block; font-size:.85rem; color:var(--paper); margin-bottom:.5rem; font-weight:500; }
+.field .hint { font-size:.74rem; color:var(--text-muted); margin-top:.35rem; }
+.field input[type=text], .field textarea, .field select, .field input[type=url] {
+  width:100%; padding:11px 14px; border-radius:9px; border:1px solid var(--field-border); background:var(--field); color:var(--paper); font-size:.92rem; outline:none; font-family:inherit; }
+.field textarea { min-height:150px; resize:vertical; font-family:'Lora',serif; line-height:1.8; }
+.field input:focus, .field textarea:focus, .field select:focus { border-color:var(--accent); }
+.author-row { display:grid; grid-template-columns:1fr 1fr auto; gap:.5rem; margin-bottom:.5rem; }
+.author-row input { padding:9px 12px; }
+.author-row .rm { background:none; border:1px solid var(--field-border); color:var(--text-muted); border-radius:8px; cursor:pointer; padding:0 12px; }
+.tag-input-wrap { display:flex; flex-wrap:wrap; gap:.4rem; padding:.4rem; border:1px solid var(--field-border); border-radius:9px; background:var(--field); }
+.tag-input-wrap input { flex:1; min-width:120px; border:none; background:none; color:var(--paper); padding:6px; outline:none; font-family:inherit; }
+.tag-pill { background:rgba(78,151,209,.15); border:1px solid rgba(78,151,209,.3); color:var(--accent); border-radius:6px; padding:3px 8px; font-size:.78rem; display:inline-flex; gap:.3rem; align-items:center; }
+.tag-pill button { background:none; border:none; color:var(--accent); cursor:pointer; font-size:.9rem; line-height:1; }
+.suggest { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.5rem; }
+.suggest .chip { padding:4px 10px; font-size:.74rem; }
+/* Existing-book picker */
+.book-search-wrap { position:relative; }
+.book-results { position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:20; background:#0f2236; border:1px solid var(--field-border); border-radius:9px; overflow:hidden; max-height:260px; overflow-y:auto; box-shadow:0 8px 24px rgba(0,0,0,.4); }
+.book-results:empty { display:none; }
+.book-item { padding:9px 13px; cursor:pointer; border-bottom:1px solid var(--border); }
+.book-item:last-child { border-bottom:none; }
+.book-item:hover, .book-item.active { background:rgba(78,151,209,.14); }
+.book-item .bt { font-size:.88rem; color:var(--paper); }
+.book-item .bm { font-size:.74rem; color:var(--text-muted); margin-top:2px; }
+.book-chosen { display:flex; gap:.8rem; align-items:flex-start; background:rgba(78,151,209,.08); border:1px solid rgba(78,151,209,.25); border-radius:10px; padding:.8rem 1rem; }
+.book-chosen img { width:46px; height:64px; object-fit:cover; border-radius:4px; flex-shrink:0; }
+.book-chosen .bc-title { font-size:.9rem; color:var(--paper); }
+.book-chosen .bc-meta { font-size:.76rem; color:var(--text-muted); margin-top:3px; line-height:1.6; }
+.book-chosen .bc-clear { margin-left:auto; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:.78rem; white-space:nowrap; }
+.book-chosen .bc-clear:hover { color:var(--accent); }
+/* Home book shelf — bookmark cards, 3 per row */
+.shelf { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; }
+.bookmark { position:relative; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.5rem 1.2rem 1.1rem; cursor:pointer; transition:transform .15s, border-color .2s, box-shadow .2s; overflow:hidden; display:flex; flex-direction:column; min-height:182px; text-align:left; }
+.bookmark:hover, .bookmark:focus-visible { transform:translateY(-3px); border-color:rgba(78,151,209,.45); box-shadow:0 10px 26px rgba(0,0,0,.28); }
+.bookmark::before { content:''; position:absolute; top:0; left:1.3rem; width:24px; height:32px; background:var(--accent); clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%); opacity:.92; }
+.bookmark .bm-title { font-family:'Lora',serif; font-size:1.08rem; line-height:1.5; color:var(--paper); margin-top:1.5rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.bookmark .bm-authors { font-size:.8rem; color:var(--text-muted); margin-top:.55rem; padding-right:46px; }
+.bookmark .bm-foot { margin-top:auto; padding-top:.9rem; font-size:.76rem; color:var(--accent); display:flex; align-items:center; gap:.4rem; }
+.bookmark .bm-cover { position:absolute; right:1rem; bottom:1rem; width:40px; height:56px; object-fit:cover; border-radius:3px; border:1px solid var(--border); opacity:.9; }
+@media(max-width:760px){ .shelf { grid-template-columns:1fr 1fr; gap:.8rem; } }
+@media(max-width:440px){ .shelf { grid-template-columns:1fr; } }
+
+/* MISC */
+.empty { text-align:center; padding:3rem 1rem; color:var(--faint); font-family:'Lora',serif; font-style:italic; }
+.loading { text-align:center; padding:2rem; color:var(--text-muted); }
+.notice { background:rgba(78,151,209,.08); border:1px solid rgba(78,151,209,.25); border-radius:12px; padding:1.2rem 1.4rem; color:var(--text-muted); font-size:.9rem; text-align:center; margin-bottom:1.4rem; }
+.notice .btn { margin-top:.8rem; }
+.toast { position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px); background:#1a2a3e; border:1px solid var(--field-border); color:var(--paper); padding:11px 20px; border-radius:10px; font-size:.85rem; opacity:0; pointer-events:none; transition:.25s; z-index:500; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.msg { font-size:.82rem; min-height:18px; margin-top:.6rem; }
+.msg.err { color:#e05c5c; } .msg.ok { color:#5fa86d; }
+.center { text-align:center; }
+.load-more { display:block; margin:1.5rem auto 0; }
+.reader-head { display:flex; align-items:center; gap:1rem; margin-bottom:1.6rem; flex-wrap:wrap; }
+.reader-avatar { width:56px; height:56px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.4rem; font-family:'Lora',serif; }
+footer { margin-top:3rem; padding:1.5rem 2rem; border-top:1px solid rgba(255,255,255,0.07); text-align:center; font-size:.75rem; color:var(--text-muted); line-height:2; }
+footer a { color:var(--text-muted); text-decoration:none; } footer a:hover { color:var(--accent); }
+
+@media(max-width:720px){
+  .ri-nav { padding:0 1.2rem; } .ri-nav-links { display:none; } .ri-nav-hamburger { display:flex; }
+  .author-row { grid-template-columns:1fr; }
+  .qcard { padding:1.4rem 1.2rem 1rem; } .qbody { font-size:1.05rem; }
+}
+/* Accessibility: visible focus */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); border:0; }
+</style>
+</head>
+<body>
+
+<nav class="ri-nav">
+  <a class="ri-nav-logo" href="/" data-link>
+    <img src="https://courses.researchic.com/logo.svg" alt="ResearchIC" style="height:38px;width:auto;filter:brightness(0) invert(1);">
+    <span style="font-family:Georgia,serif;font-size:.95rem;letter-spacing:.12em;color:#E9F1F7;">research<em style="color:#4E97D1;">ic</em><span style="color:var(--text-muted);font-size:.78rem;margin-left:.5rem;">Quotes</span></span>
+  </a>
+  <ul class="ri-nav-links">
+    <li><a href="https://researchic.com">首页</a></li>
+    <li><a href="https://writing.researchic.com">写作</a></li>
+    <li><a href="https://courses.researchic.com">课程</a></li>
+    <li><a href="/" data-link class="ri-active">金句</a></li>
+    <li><a href="https://workspace.researchic.com">工作台</a></li>
+  </ul>
+  <div class="ri-auth-widget" id="ri-auth-widget">
+    <a class="ri-auth-btn" href="#" id="ri-login-link">注册/登录</a>
+  </div>
+  <button class="ri-nav-hamburger" aria-label="菜单" onclick="document.getElementById('ri-mobile-menu').classList.add('open')"><span></span><span></span><span></span></button>
+</nav>
+<div class="ri-mobile-menu" id="ri-mobile-menu">
+  <button class="ri-mobile-close" aria-label="关闭" onclick="document.getElementById('ri-mobile-menu').classList.remove('open')">×</button>
+  <a href="https://researchic.com">首页</a>
+  <a href="https://writing.researchic.com">写作</a>
+  <a href="https://courses.researchic.com">课程</a>
+  <a href="/" data-link onclick="document.getElementById('ri-mobile-menu').classList.remove('open')">金句</a>
+  <a href="https://workspace.researchic.com">工作台</a>
+  <a href="/submit" data-link onclick="document.getElementById('ri-mobile-menu').classList.remove('open')">投稿</a>
+</div>
+
+<main id="app"><div class="loading">载入中…</div></main>
+
+<footer>
+  <div>Scholar Quotes · ResearchIC 旗下学术金句集</div>
+  <div>
+    <a href="https://researchic.com/privacy-policy">隐私政策</a> ·
+    <a href="https://researchic.com/terms-of-service">服务条款</a> ·
+    <a href="https://researchic.com">researchic.com</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const API = 'https://api.researchic.com';
+const PROFILE_URL = 'https://workspace.researchic.com/profile';
+const LANG_LABEL = { en:'English', zh:'中文', other:'其他' };
+const TAG_SUGGESTIONS = ['Qualitative Research','Grounded Theory','Phenomenology','Case Study','Ethnography','Research Design','Mixed Methods','Quantitative Research','Epistemology','Narrative Inquiry'];
+let CURRENT_USER = null;
+
+/* ── Utilities ─────────────────────────────────────────── */
+const $ = (s, r=document) => r.querySelector(s);
+const el = (id) => document.getElementById(id);
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function escAttr(s){ return esc(s); }
+function toast(msg){ const t=el('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2000); }
+function loginHref(){ return 'https://researchic.com/login?return_to=' + encodeURIComponent(location.href); }
+function fmtDate(iso){ if(!iso) return ''; try{ return new Date(iso).toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'}); }catch(e){ return ''; } }
+
+async function api(path, opts={}){
+  const res = await fetch(API + path, Object.assign({ credentials:'include', headers:{'Content-Type':'application/json'} }, opts));
+  let data = null; try { data = await res.json(); } catch(e){}
+  if(!res.ok){ const err = new Error((data && data.detail) || ('HTTP '+res.status)); err.status=res.status; err.data=data; throw err; }
+  return data;
+}
+
+function setSEO(title, description, jsonld){
+  document.title = title;
+  const setMeta = (sel,val)=>{ const m=$(sel); if(m) m.setAttribute('content',val); };
+  setMeta('meta[name="description"]', description);
+  setMeta('meta[property="og:title"]', title);
+  setMeta('meta[property="og:description"]', description);
+  setMeta('meta[property="og:url"]', location.href);
+  setMeta('meta[name="twitter:title"]', title);
+  setMeta('meta[name="twitter:description"]', description);
+  const canon = $('link[rel="canonical"]'); if(canon) canon.setAttribute('href', location.href);
+  el('ld-json').textContent = JSON.stringify(jsonld || {"@context":"https://schema.org","@type":"WebSite","name":"Scholar Quotes","url":"https://quotes.researchic.com"});
+}
+
+/* ── Auth widget ───────────────────────────────────────── */
+async function checkAuth(){
+  try { CURRENT_USER = await api('/api/v1/auth/me'); renderAuth(); }
+  catch(e){ CURRENT_USER = null; renderAuth(); }
+}
+function renderAuth(){
+  const w = el('ri-auth-widget');
+  if(CURRENT_USER){
+    const name = esc(CURRENT_USER.name || CURRENT_USER.email || '我');
+    w.innerHTML = '<a class="ri-auth-btn" href="/submit" data-link>＋ 投稿</a>'
+      + '<a class="ri-auth-user" href="'+PROFILE_URL+'">'+name+'</a>'
+      + '<button class="ri-auth-logout" id="logout-btn">退出</button>';
+    el('logout-btn').onclick = logout;
+  } else {
+    w.innerHTML = '<a class="ri-auth-btn" href="'+loginHref()+'" id="ri-login-link">注册/登录</a>';
+  }
+}
+async function logout(){ try{ await api('/api/v1/auth/logout'); }catch(e){} CURRENT_USER=null; renderAuth(); navigate('/'); }
+
+/* ── Router ────────────────────────────────────────────── */
+const routes = [
+  { re:/^\/$/,                 fn:renderHome },
+  { re:/^\/submit\/?$/,        fn:renderSubmit },
+  { re:/^\/search\/?$/,        fn:renderSearch },
+  { re:/^\/quote\/(\d+)\/?$/,  fn:(m)=>renderQuoteDetail(m[1]) },
+  { re:/^\/book\/(\d+)\/?$/,   fn:(m)=>renderBook(m[1]) },
+  { re:/^\/author\/([^\/]+)\/?$/, fn:(m)=>renderAuthor(decodeURIComponent(m[1])) },
+  { re:/^\/tag\/([^\/]+)\/?$/,    fn:(m)=>renderTag(decodeURIComponent(m[1])) },
+  { re:/^\/reader\/([^\/]+)\/?$/, fn:(m)=>renderReader(decodeURIComponent(m[1])) },
+];
+function navigate(path){ history.pushState({}, '', path); router(); window.scrollTo(0,0); }
+function router(){
+  const path = location.pathname;
+  for(const r of routes){ const m = path.match(r.re); if(m){ r.fn(m); return; } }
+  renderNotFound();
+}
+document.addEventListener('click', (e)=>{
+  const a = e.target.closest('a[data-link]');
+  if(a){ const href=a.getAttribute('href'); if(href && href.startsWith('/')){ e.preventDefault(); navigate(href); } }
+});
+window.addEventListener('popstate', router);
+
+/* ── Quote card rendering ──────────────────────────────── */
+function authorsHTML(authors){
+  if(!authors || !authors.length) return '';
+  return authors.map(a => '<a href="/author/'+escAttr(a.slug)+'" data-link>'+esc(a.name)+'</a>').join('、');
+}
+function quoteCard(q, opts={}){
+  const cover = (q.book && q.book.cover_image_url) ? '<img class="qcover" src="'+escAttr(q.book.cover_image_url)+'" alt="'+escAttr((q.book.title||'封面'))+'" loading="lazy">' : '';
+  const tags = (q.tags||[]).map(t => '<a class="qtag" href="/tag/'+escAttr(t.slug)+'" data-link>#'+esc(t.name)+'</a>').join('');
+  const readerName = esc(q.reader.name || '匿名');
+  const readerLink = '<a href="/reader/'+escAttr(q.reader.id)+'" data-link>'+readerName+'</a>';
+  return ''
+  + '<article class="qcard" data-qid="'+q.id+'">'
+  +   cover
+  +   '<div class="qbody" onclick="navigate(\'/quote/'+q.id+'\')" title="查看详情">'+esc(q.body)+'</div>'
+  +   '<div class="qmeta">'
+  +     '<div><span class="lbl">作者</span>'+ (authorsHTML(q.authors)||'—') +'</div>'
+  +     '<div><span class="lbl">出处</span><span class="qcitation">'+esc(q.citation)+'</span></div>'
+  +     '<div><span class="lbl">读者</span>'+readerLink+'</div>'
+  +   '</div>'
+  +   (tags ? '<div class="qtags">'+tags+'</div>' : '')
+  +   '<div class="qactions">'
+  +     '<button class="qact '+(q.liked?'liked':'')+'" aria-label="点赞" onclick="onLike('+q.id+',this)">♥ <span>'+(q.like_count||0)+'</span></button>'
+  +     '<button class="qact" aria-label="复制" onclick="onCopy('+q.id+')">⧉ 复制</button>'
+  +     '<button class="qact" aria-label="分享" onclick="onShare('+q.id+')">↗ 分享</button>'
+  +     '<button class="qact" aria-label="举报" onclick="onReport('+q.id+')">⚑ 举报</button>'
+  +   '</div>'
+  + '</article>';
+}
+
+// Cache of quote bodies/citations for copy without re-fetch
+const QCACHE = {};
+function cacheQuotes(list){ (list||[]).forEach(q => QCACHE[q.id]=q); }
+
+async function onLike(id, btn){
+  if(!CURRENT_USER){ toast('请先登录再点赞'); location.href=loginHref(); return; }
+  try{
+    const r = await api('/api/quotes/'+id+'/like', { method:'POST' });
+    const span = btn.querySelector('span'); span.textContent = r.like_count;
+    btn.classList.toggle('liked', r.liked);
+  }catch(e){ toast('操作失败'); }
+}
+function onCopy(id){
+  const q = QCACHE[id]; if(!q){ return; }
+  const text = '“'+q.body+'”\n— '+(q.authors||[]).map(a=>a.name).join(', ')+'\n'+q.citation;
+  navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板')).catch(()=>toast('复制失败'));
+}
+function onShare(id){
+  const url = location.origin + '/quote/' + id;
+  if(navigator.share){ navigator.share({ title:'Scholar Quotes', url }).catch(()=>{}); }
+  else { navigator.clipboard.writeText(url).then(()=>toast('链接已复制')).catch(()=>toast(url)); }
+}
+async function onReport(id){
+  const reason = prompt('举报原因（spam / inaccurate / copyright / offensive / other）：', 'other');
+  if(reason===null) return;
+  try{ await api('/api/quotes/'+id+'/report', { method:'POST', body:JSON.stringify({ reason:reason||'other' }) }); toast('感谢反馈，已提交'); }
+  catch(e){ toast(e.message || '提交失败'); }
+}
+
+/* ── HOME (book shelf) ─────────────────────────────────── */
+function renderHome(){
+  setSEO('Scholar Quotes · ResearchIC — 研究方法书中的金句', '按书目浏览研究方法书中的金句，人人可读，注册用户可投稿。');
+  const app = el('app');
+  app.innerHTML = ''
+  + '<div class="wrap">'
+  +   '<div class="page-head"><h1>分享阅读学术专著的喜悦</h1><p>按书目浏览 · 注册/登录后可投稿</p></div>'
+  +   '<div class="search-box"><input id="home-q" type="search" placeholder="搜索金句、作者、出处、标签…" aria-label="搜索"><button class="btn" onclick="goSearch()">搜索</button></div>'
+  +   '<div class="toolbar">'
+  +     '<a class="chip" href="/submit" data-link>＋ 投稿金句</a>'
+  +     '<a class="chip" href="/search" data-link>浏览全部金句</a>'
+  +   '</div>'
+  +   '<div id="shelf"><div class="loading">载入中…</div></div>'
+  + '</div>';
+  el('home-q').addEventListener('keydown', e=>{ if(e.key==='Enter') goSearch(); });
+  loadShelf();
+}
+function goSearch(){ const v=el('home-q').value.trim(); navigate('/search' + (v?('?q='+encodeURIComponent(v)):'')); }
+async function loadShelf(){
+  const box = el('shelf');
+  try{
+    const books = await api('/api/quotes/books?limit=60');
+    if(!books.length){ box.innerHTML = '<div class="empty">还没有金句，<a href="/submit" data-link style="color:var(--accent)">来投第一条</a></div>'; return; }
+    box.innerHTML = '<div class="shelf">' + books.map(bookmarkCard).join('') + '</div>';
+  }catch(e){ box.innerHTML = '<div class="empty">加载失败，请稍后重试</div>'; }
+}
+function bookmarkCard(b){
+  const authors = (b.authors||[]).map(a=>esc(a.name)).join('、');
+  const cover = b.cover_image_url ? '<img class="bm-cover" src="'+escAttr(b.cover_image_url)+'" alt="封面" loading="lazy">' : '';
+  return '<div class="bookmark" role="link" tabindex="0" aria-label="'+escAttr(b.title)+'" '
+    + 'onclick="navigate(\'/book/'+b.id+'\')" onkeydown="if(event.key===\'Enter\')navigate(\'/book/'+b.id+'\')">'
+    + cover
+    + '<div class="bm-title">'+esc(b.title)+'</div>'
+    + (authors ? '<div class="bm-authors">'+authors+'</div>' : '')
+    + '<div class="bm-foot">📖 '+(b.quote_count||0)+' 条金句<span style="margin-left:auto">查看 →</span></div>'
+    + '</div>';
+}
+
+/* ── BOOK PAGE ─────────────────────────────────────────── */
+async function renderBook(id){
+  const app = el('app'); app.innerHTML = '<div class="wrap"><div class="loading">载入中…</div></div>';
+  try{
+    const d = await api('/api/quotes/books/'+id);
+    const b = d.book;
+    setSEO(b.title+' · Scholar Quotes', b.title+' 的全部金句。',
+      {"@context":"https://schema.org","@type":"Book","name":b.title,"url":location.href});
+    cacheQuotes(d.quotes);
+    const authors = (d.authors||[]).map(a=>'<a href="/author/'+escAttr(a.slug)+'" data-link>'+esc(a.name)+'</a>').join('、');
+    const cover = b.cover_image_url ? '<img src="'+escAttr(b.cover_image_url)+'" alt="封面" style="width:96px;height:auto;border-radius:6px;border:1px solid var(--border);margin:0 auto .8rem;display:block">' : '';
+    app.innerHTML = ''
+    + '<div class="wrap">'
+    +  '<div class="crumbs"><a href="/" data-link>金句</a> / 书目</div>'
+    +  '<div class="page-head">'
+    +    cover
+    +    '<h1>'+esc(b.title)+'</h1>'
+    +    (authors ? '<p>'+authors+'</p>' : '')
+    +    (d.citation ? '<p style="font-style:italic;color:var(--text-muted);font-size:.86rem">'+esc(d.citation)+'</p>' : '')
+    +    '<p>'+d.quote_count+' 条金句</p>'
+    +    '<div style="margin-top:1rem"><a class="btn" href="/submit?book='+b.id+'" data-link>＋ 投稿到这本书</a></div>'
+    +  '</div>'
+    +  (d.quotes.length ? d.quotes.map(q=>quoteCard(q)).join('') : '<div class="empty">这本书还没有公开金句，来投第一条</div>')
+    + '</div>';
+  }catch(e){ renderNotFound('未找到该书目'); }
+}
+
+/* ── QUOTE DETAIL ──────────────────────────────────────── */
+async function renderQuoteDetail(id){
+  const app = el('app'); app.innerHTML = '<div class="wrap"><div class="loading">载入中…</div></div>';
+  try{
+    const q = await api('/api/quotes/'+id);
+    QCACHE[q.id]=q;
+    const authorsTxt = (q.authors||[]).map(a=>a.name).join(', ');
+    setSEO(
+      (q.body.slice(0,60))+' · Scholar Quotes',
+      q.body.slice(0,150),
+      { "@context":"https://schema.org","@type":"Quotation","text":q.body,
+        "spokenByCharacter": (q.authors||[]).map(a=>({"@type":"Person","name":a.name})),
+        "citation": q.citation, "url": location.href,
+        "isPartOf": q.book ? {"@type":"Book","name":q.book.title} : undefined }
+    );
+    const cover = (q.book && q.book.cover_image_url) ? '<img class="qcover" src="'+escAttr(q.book.cover_image_url)+'" alt="封面" loading="lazy">' : '';
+    const tags = (q.tags||[]).map(t=>'<a class="qtag" href="/tag/'+escAttr(t.slug)+'" data-link>#'+esc(t.name)+'</a>').join('');
+    app.innerHTML = ''
+    + '<div class="wrap">'
+    +  '<div class="crumbs"><a href="/" data-link>金句</a> / 引言 #'+q.id+'</div>'
+    +  '<article class="qcard">'
+    +    cover
+    +    '<div class="qbody" style="font-size:1.35rem">'+esc(q.body)+'</div>'
+    +    '<div class="qmeta" style="margin-top:1.4rem">'
+    +      '<div><span class="lbl">作者</span><span style="display:inline-block;vertical-align:top">'
+    +        ((q.authors||[]).length ? (q.authors||[]).map(a=>
+            '<a href="/author/'+escAttr(a.slug)+'" data-link>'+esc(a.name)+'</a>'
+            + (a.affiliation?' · '+esc(a.affiliation):'')
+            + (a.external_url?' · <a href="'+escAttr(a.external_url)+'" target="_blank" rel="noopener nofollow">主页 ↗</a>':'')
+          ).join('<br>') : '—')
+    +      '</span></div>'
+    +      '<div><span class="lbl">出处</span><span class="qcitation">'+esc(q.citation)+'</span></div>'
+    +      '<div><span class="lbl">语言</span>'+esc(LANG_LABEL[q.language]||q.language)+'</div>'
+    +      '<div><span class="lbl">读者</span><a href="/reader/'+escAttr(q.reader.id)+'" data-link>'+esc(q.reader.name||'匿名')+'</a>'
+            + (q.reader.external_url?' · <a href="'+escAttr(q.reader.external_url)+'" target="_blank" rel="noopener nofollow">外部主页 ↗</a>':'') +'</div>'
+    +      '<div><span class="lbl">投稿</span>'+esc(fmtDate(q.created_at))+'　·　浏览 '+(q.view_count||0)+'</div>'
+    +    '</div>'
+    +    (tags?'<div class="qtags">'+tags+'</div>':'')
+    +    '<div class="qactions">'
+    +      '<button class="qact '+(q.liked?'liked':'')+'" onclick="onLike('+q.id+',this)">♥ <span>'+(q.like_count||0)+'</span></button>'
+    +      '<button class="qact" onclick="onCopy('+q.id+')">⧉ 复制</button>'
+    +      '<button class="qact" onclick="onShare('+q.id+')">↗ 分享</button>'
+    +      '<button class="qact" onclick="onReport('+q.id+')">⚑ 举报</button>'
+    +    '</div>'
+    +  '</article>'
+    + '</div>';
+  }catch(e){
+    if(e.status===404) renderNotFound('这条引言不存在或尚未通过审核');
+    else app.innerHTML = '<div class="wrap"><div class="empty">加载失败</div></div>';
+  }
+}
+
+/* ── AUTHOR PAGE ───────────────────────────────────────── */
+async function renderAuthor(slug){
+  const app = el('app'); app.innerHTML = '<div class="wrap"><div class="loading">载入中…</div></div>';
+  try{
+    const d = await api('/api/quotes/authors/'+encodeURIComponent(slug));
+    const a = d.author;
+    setSEO(a.name+' · Scholar Quotes', a.name+'的全部金句收录。', {"@context":"https://schema.org","@type":"Person","name":a.name,"url":location.href,"affiliation":a.affiliation||undefined});
+    cacheQuotes(d.quotes);
+    const readers = (d.readers||[]).map(r=>'<a href="/reader/'+escAttr(r.id)+'" data-link class="qtag">'+esc(r.name||'匿名')+'</a>').join('');
+    app.innerHTML = ''
+    + '<div class="wrap">'
+    +  '<div class="crumbs"><a href="/" data-link>金句</a> / 作者</div>'
+    +  '<div class="page-head"><h1>'+esc(a.name)+'</h1>'
+    +    (a.affiliation?'<p>'+esc(a.affiliation)+'</p>':'')
+    +    (a.external_url?'<p><a href="'+escAttr(a.external_url)+'" target="_blank" rel="noopener nofollow" style="color:var(--accent)">外部主页 ↗</a></p>':'')
+    +    '<p>'+d.quote_count+' 条金句</p>'
+    +  '</div>'
+    +  (readers?'<div class="notice">贡献此作者金句的读者：<div class="qtags" style="justify-content:center;margin-top:.6rem">'+readers+'</div></div>':'')
+    +  (d.quotes.length ? d.quotes.map(q=>quoteCard(q)).join('') : '<div class="empty">暂无金句</div>')
+    + '</div>';
+  }catch(e){ renderNotFound('未找到该作者'); }
+}
+
+/* ── TAG PAGE ──────────────────────────────────────────── */
+async function renderTag(slug){
+  const app = el('app'); app.innerHTML = '<div class="wrap"><div class="loading">载入中…</div></div>';
+  try{
+    const data = await api('/api/quotes?tag='+encodeURIComponent(slug)+'&page=1&page_size=30');
+    cacheQuotes(data.items);
+    setSEO('#'+slug+' · Scholar Quotes', '标签 '+slug+' 下的金句。', {"@context":"https://schema.org","@type":"CollectionPage","name":slug,"url":location.href});
+    app.innerHTML = ''
+    + '<div class="wrap">'
+    +  '<div class="crumbs"><a href="/" data-link>金句</a> / 标签</div>'
+    +  '<div class="page-head"><h1>#'+esc(slug)+'</h1><p>'+data.total+' 条金句</p></div>'
+    +  (data.items.length ? data.items.map(q=>quoteCard(q)).join('') : '<div class="empty">暂无金句</div>')
+    + '</div>';
+  }catch(e){ app.innerHTML = '<div class="wrap"><div class="empty">加载失败</div></div>'; }
+}
+
+/* ── READER PAGE ───────────────────────────────────────── */
+async function renderReader(uid){
+  const app = el('app'); app.innerHTML = '<div class="wrap"><div class="loading">载入中…</div></div>';
+  try{
+    const d = await api('/api/quotes/readers/'+encodeURIComponent(uid));
+    const r = d.reader; const initial = (r.name||'?').trim().charAt(0);
+    setSEO((r.name||'读者')+' · Scholar Quotes', (r.name||'读者')+'在 Scholar Quotes 的投稿。');
+    cacheQuotes(d.quotes);
+    app.innerHTML = ''
+    + '<div class="wrap">'
+    +  '<div class="crumbs"><a href="/" data-link>金句</a> / 读者</div>'
+    +  '<div class="reader-head">'
+    +    '<div class="reader-avatar">'+esc(initial)+'</div>'
+    +    '<div><div style="font-family:Lora,serif;font-size:1.4rem">'+esc(r.name||'匿名读者')+'</div>'
+    +    '<div style="font-size:.82rem;color:var(--text-muted)"><a href="'+PROFILE_URL+'" style="color:var(--accent)">ResearchIC 主页</a>'
+        + (r.external_url?' · <a href="'+escAttr(r.external_url)+'" target="_blank" rel="noopener nofollow" style="color:var(--accent)">外部主页 ↗</a>':'')
+        + '　·　'+d.quote_count+' 条投稿 · 获 '+d.total_likes+' 赞</div></div>'
+    +  '</div>'
+    +  (d.quotes.length ? d.quotes.map(q=>quoteCard(q)).join('') : '<div class="empty">暂无投稿</div>')
+    + '</div>';
+  }catch(e){ renderNotFound('未找到该读者'); }
+}
+
+/* ── SEARCH / BROWSE ───────────────────────────────────── */
+async function renderSearch(){
+  const app = el('app');
+  const params = new URLSearchParams(location.search);
+  const q0 = params.get('q') || '';
+  setSEO('搜索 · Scholar Quotes', '全文检索金句、作者、出处与标签。');
+  app.innerHTML = ''
+  + '<div class="wrap">'
+  +  '<div class="page-head"><h1>搜索与浏览</h1></div>'
+  +  '<div class="search-box"><input id="s-q" type="search" placeholder="搜索金句、作者、出处、标签…" value="'+escAttr(q0)+'" aria-label="搜索"><button class="btn" onclick="doSearch()">搜索</button></div>'
+  +  '<div id="tagcloud" class="toolbar"></div>'
+  +  '<div id="s-results"></div>'
+  + '</div>';
+  el('s-q').addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
+  loadTagCloud();
+  if(q0) doSearch();
+}
+async function loadTagCloud(){
+  try{
+    const tags = await api('/api/quotes/tags');
+    el('tagcloud').innerHTML = tags.length ? tags.slice(0,24).map(t=>'<a class="chip" href="/tag/'+escAttr(t.slug)+'" data-link>#'+esc(t.name)+' '+t.quote_count+'</a>').join('') : '';
+  }catch(e){}
+}
+async function doSearch(){
+  const v = el('s-q').value.trim();
+  history.replaceState({},'','/search'+(v?('?q='+encodeURIComponent(v)):''));
+  const box = el('s-results'); box.innerHTML = '<div class="loading">搜索中…</div>';
+  try{
+    const data = await api('/api/quotes?q='+encodeURIComponent(v)+'&page_size=30');
+    cacheQuotes(data.items);
+    box.innerHTML = data.items.length ? ('<p style="color:var(--text-muted);font-size:.85rem;margin-bottom:1rem">找到 '+data.total+' 条结果</p>'+data.items.map(q=>quoteCard(q)).join('')) : '<div class="empty">没有匹配的金句</div>';
+  }catch(e){ box.innerHTML='<div class="empty">搜索失败</div>'; }
+}
+
+/* ── SUBMIT ────────────────────────────────────────────── */
+let submitAuthors = [{name:'',affiliation:'',external_url:''}];
+let submitTags = [];
+let submitCoverUrl = '';
+let submitBookId = null;       // set when submitting under an existing book
+let bookResultsCache = [];
+
+function renderSubmit(){
+  setSEO('投稿金句 · Scholar Quotes', '注册 ResearchIC 用户可投稿研究方法书中的金句。');
+  const app = el('app');
+  if(!CURRENT_USER){
+    app.innerHTML = ''
+    + '<div class="wrap"><div class="page-head"><h1>投稿金句</h1></div>'
+    + '<div class="notice">投稿需要登录 ResearchIC 账号。新用户可在 ResearchIC 注册或用 Google 登录。<br>'
+    + '<a class="btn" href="'+loginHref()+'">前往登录 / 注册</a></div></div>';
+    return;
+  }
+  submitAuthors = [{name:'',affiliation:'',external_url:''}]; submitTags = []; submitCoverUrl=''; submitBookId=null;
+  app.innerHTML = ''
+  + '<div class="wrap"><div class="page-head"><h1>投稿金句</h1><p>提交后将进入审核，通过后公开展示</p></div>'
+  + '<form class="form-card" id="submit-form" onsubmit="return false">'
+  +  '<div class="field"><label for="f-body">引言 *</label>'
+  +    '<textarea id="f-body" placeholder="粘贴一段值得记住的话，支持换行、中英文、Unicode…" required></textarea>'
+  +    '<div class="hint">支持段落、换行、中英文与 Unicode。</div></div>'
+  +  '<div class="field"><label for="f-book-search">书目（可选）</label>'
+  +    '<div class="book-search-wrap">'
+  +      '<input id="f-book-search" type="text" placeholder="搜索已收录的书名，选中后自动带出作者与出处" autocomplete="off" aria-label="搜索已有书目">'
+  +      '<div class="book-results" id="book-results" role="listbox"></div>'
+  +    '</div>'
+  +    '<div id="book-chosen" style="margin-top:.6rem;"></div>'
+  +    '<div id="book-manual" style="margin-top:.6rem;">'
+  +      '<input id="f-book-title" type="text" placeholder="新书名（可选，填了才会收录为可复用的书目）">'
+  +      '<div style="margin-top:.5rem;"><input id="f-cover" type="file" accept="image/*" onchange="uploadCover(this)">'
+  +      '<div class="hint" id="cover-hint">书籍封面（可选）：JPG / PNG / WebP / GIF，≤ 2 MB。</div></div>'
+  +    '</div>'
+  +    '<div class="hint">已有这本书？直接搜索选择即可，作者与出处会自动填好。</div></div>'
+  +  '<div class="field"><label>作者 *</label><div id="authors-list"></div>'
+  +    '<button type="button" class="chip" onclick="addAuthor()">＋ 添加作者</button></div>'
+  +  '<div class="field"><label for="f-citation">出处（完整引文）*</label>'
+  +    '<input id="f-citation" type="text" placeholder="Denzin, N. K., & Lincoln, Y. S. (2011). The Sage handbook of qualitative research. Sage." required>'
+  +    '<div class="hint">填写一条完整的参考文献。未来支持 DOI / ISBN / Zotero。</div></div>'
+  +  '<div class="field"><label>标签</label>'
+  +    '<div class="tag-input-wrap" id="tag-wrap"><input id="f-tag" type="text" placeholder="输入后回车添加" aria-label="标签"></div>'
+  +    '<div class="suggest" id="tag-suggest"></div></div>'
+  +  '<div class="field"><label for="f-lang">语言</label>'
+  +    '<select id="f-lang"><option value="en">English</option><option value="zh">中文</option><option value="other">其他</option></select></div>'
+  +  '<div class="field"><label for="f-reader-url">你的外部主页（可选）</label>'
+  +    '<input id="f-reader-url" type="url" placeholder="Google Scholar / ORCID / LinkedIn / 个人主页"></div>'
+  +  '<div class="field" style="margin-bottom:.6rem;font-size:.82rem;color:var(--text-muted)">读者：<strong style="color:var(--paper)">'+esc(CURRENT_USER.name||CURRENT_USER.email)+'</strong>（自动填写）</div>'
+  +  '<button class="btn" id="submit-btn" onclick="doSubmit()">提交审核</button>'
+  +  '<div class="msg" id="submit-msg"></div>'
+  + '</form></div>';
+  renderAuthorRows(); renderTagPills();
+  el('tag-suggest').innerHTML = TAG_SUGGESTIONS.map(t=>'<button type="button" class="chip" onclick="addTag(\''+escAttr(t)+'\')">'+esc(t)+'</button>').join('');
+  el('f-tag').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); addTag(el('f-tag').value); el('f-tag').value=''; } });
+  el('f-book-search').addEventListener('input', debounce(searchBooks, 250));
+  el('f-book-search').addEventListener('blur', ()=>setTimeout(()=>{ const r=el('book-results'); if(r) r.innerHTML=''; }, 180));
+  // Pre-select a book when arriving from a book page (/submit?book=:id).
+  const presetBook = new URLSearchParams(location.search).get('book');
+  if(presetBook) preselectBook(presetBook);
+}
+async function preselectBook(id){
+  try{
+    const d = await api('/api/quotes/books/'+id);
+    bookResultsCache = [{ id:d.book.id, title:d.book.title, cover_image_url:d.book.cover_image_url, citation:d.citation, authors:d.authors }];
+    chooseBook(0);
+  }catch(e){ /* book not found → leave form blank */ }
+}
+
+/* ── Existing-book picker ──────────────────────────────────*/
+function debounce(fn, ms){ let t; return function(){ const a=arguments, c=this; clearTimeout(t); t=setTimeout(()=>fn.apply(c,a), ms); }; }
+async function searchBooks(){
+  const q = el('f-book-search').value.trim();
+  const box = el('book-results');
+  if(!q){ box.innerHTML=''; return; }
+  try{
+    const books = await api('/api/quotes/books?q='+encodeURIComponent(q)+'&limit=12');
+    bookResultsCache = books;
+    if(!books.length){ box.innerHTML='<div class="book-item" style="cursor:default;color:var(--text-muted)">未找到，提交后将新建该书目</div>'; return; }
+    box.innerHTML = books.map((b,i)=>{
+      const authors = (b.authors||[]).map(a=>a.name).join('、');
+      return '<div class="book-item" role="option" onmousedown="chooseBook('+i+')">'
+        + '<div class="bt">'+esc(b.title)+'</div>'
+        + '<div class="bm">'+(authors?esc(authors)+' · ':'')+b.quote_count+' 条金句</div></div>';
+    }).join('');
+  }catch(e){ box.innerHTML=''; }
+}
+function chooseBook(i){
+  const b = bookResultsCache[i]; if(!b) return;
+  submitBookId = b.id;
+  // Prefill citation + authors (user may still edit before submitting).
+  if(b.citation) el('f-citation').value = b.citation;
+  if((b.authors||[]).length){
+    submitAuthors = b.authors.map(a=>({ name:a.name||'', affiliation:a.affiliation||'', external_url:a.external_url||'' }));
+    renderAuthorRows();
+  }
+  el('book-results').innerHTML = '';
+  el('f-book-search').value = '';
+  // Hide manual title/cover, show chosen chip.
+  el('book-manual').style.display = 'none';
+  const cover = b.cover_image_url ? '<img src="'+escAttr(b.cover_image_url)+'" alt="封面">' : '';
+  const authors = (b.authors||[]).map(a=>a.name).join('、');
+  el('book-chosen').innerHTML = '<div class="book-chosen">'+cover
+    + '<div><div class="bc-title">'+esc(b.title)+'</div>'
+    + '<div class="bc-meta">'+(authors?'作者：'+esc(authors)+'<br>':'')+'已自动填入作者与出处，可在下方修改</div></div>'
+    + '<button type="button" class="bc-clear" onclick="clearBook()">重新选择</button></div>';
+}
+function clearBook(){
+  submitBookId = null;
+  el('book-chosen').innerHTML = '';
+  el('book-manual').style.display = '';
+  el('f-book-search').focus();
+}
+function renderAuthorRows(){
+  el('authors-list').innerHTML = submitAuthors.map((a,i)=>
+    '<div class="author-row">'
+    + '<input type="text" placeholder="作者姓名 *" value="'+escAttr(a.name)+'" oninput="updAuthor('+i+',\'name\',this.value)">'
+    + '<input type="text" placeholder="单位（可选）" value="'+escAttr(a.affiliation)+'" oninput="updAuthor('+i+',\'affiliation\',this.value)">'
+    + (submitAuthors.length>1?'<button type="button" class="rm" onclick="rmAuthor('+i+')" aria-label="删除作者">×</button>':'<span></span>')
+    + '<input type="url" placeholder="外部主页：Scholar / ORCID / 个人页（可选）" value="'+escAttr(a.external_url)+'" oninput="updAuthor('+i+',\'external_url\',this.value)" style="grid-column:1/-1">'
+    + '</div>'
+  ).join('');
+}
+function addAuthor(){ submitAuthors.push({name:'',affiliation:'',external_url:''}); renderAuthorRows(); }
+function rmAuthor(i){ submitAuthors.splice(i,1); renderAuthorRows(); }
+function updAuthor(i,k,v){ submitAuthors[i][k]=v; }
+function renderTagPills(){
+  const wrap = el('tag-wrap'); const input = el('f-tag');
+  wrap.querySelectorAll('.tag-pill').forEach(n=>n.remove());
+  submitTags.forEach((t,i)=>{ const s=document.createElement('span'); s.className='tag-pill'; s.innerHTML=esc(t)+'<button type="button" onclick="rmTag('+i+')" aria-label="删除标签">×</button>'; wrap.insertBefore(s, input); });
+}
+function addTag(t){ t=(t||'').trim(); if(t && !submitTags.includes(t)){ submitTags.push(t); renderTagPills(); } }
+function rmTag(i){ submitTags.splice(i,1); renderTagPills(); }
+async function uploadCover(input){
+  const file = input.files[0]; if(!file) return;
+  const hint = el('cover-hint'); hint.textContent='上传中…';
+  const form = new FormData(); form.append('file', file);
+  try{
+    const res = await fetch(API+'/api/quotes/upload-cover', { method:'POST', credentials:'include', body:form });
+    const data = await res.json();
+    if(!res.ok) throw new Error(data.detail||'上传失败');
+    submitCoverUrl = data.url; hint.innerHTML='已上传 ✓';
+  }catch(e){ hint.textContent = e.message || '上传失败'; }
+}
+async function doSubmit(){
+  const msg = el('submit-msg'); const btn = el('submit-btn');
+  msg.className='msg'; msg.textContent='';
+  const body = el('f-body').value.trim();
+  const citation = el('f-citation').value.trim();
+  const authors = submitAuthors.map(a=>({ name:(a.name||'').trim(), affiliation:(a.affiliation||'').trim()||null, external_url:(a.external_url||'').trim()||null })).filter(a=>a.name);
+  if(!body){ msg.className='msg err'; msg.textContent='请填写引言内容'; return; }
+  if(!citation){ msg.className='msg err'; msg.textContent='请填写出处'; return; }
+  if(!authors.length){ msg.className='msg err'; msg.textContent='请至少填写一位作者'; return; }
+  // Book: link to a chosen existing book, or build a new one from title/cover.
+  let bookPayload = null;
+  if(!submitBookId){
+    const bt = (el('f-book-title') ? el('f-book-title').value.trim() : '');
+    if(bt || submitCoverUrl) bookPayload = { title: bt || null, cover_image_url: submitCoverUrl || null };
+  }
+  const payload = {
+    body, citation, language: el('f-lang').value,
+    authors, tags: submitTags,
+    book_id: submitBookId || null,
+    book: bookPayload,
+    reader_external_url: el('f-reader-url').value.trim() || null,
+  };
+  btn.disabled=true; btn.textContent='提交中…';
+  try{
+    const r = await api('/api/quotes', { method:'POST', body:JSON.stringify(payload) });
+    msg.className='msg ok'; msg.textContent='提交成功，等待审核通过后公开。';
+    setTimeout(()=>navigate('/quote/'+r.id), 900);
+  }catch(e){
+    if(e.status===401){ msg.className='msg err'; msg.textContent='登录已失效，请重新登录'; setTimeout(()=>location.href=loginHref(),1200); }
+    else { msg.className='msg err'; msg.textContent = e.message || '提交失败'; }
+  }finally{ btn.disabled=false; btn.textContent='提交审核'; }
+}
+
+/* ── 404 ───────────────────────────────────────────────── */
+function renderNotFound(text){
+  el('app').innerHTML = '<div class="wrap"><div class="empty" style="padding:5rem 1rem">'+esc(text||'页面不存在')+'<br><a href="/" data-link style="color:var(--accent)">返回首页</a></div></div>';
+}
+
+/* ── Boot ──────────────────────────────────────────────── */
+checkAuth();
+router();
+</script>
+</body>
+</html>
